@@ -33,11 +33,10 @@ def opt_out():
 
 def reset_uid():
     """Opt-in to popylar tracking, and/or reset the user id"""
-    parser = get_or_create_config()
-    parser.read_dict(dict(user=dict(uid=uuid.uuid1().hex,
-                                    track=True)))
-    with open(popylar_path, 'w') as fhandle:
-        parser.write(fhandle)
+    import uuid
+    global user_id
+    user_id = str(uuid.uuid4())
+    return user_id
 
 
 def opt_in():
