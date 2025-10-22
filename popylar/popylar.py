@@ -42,8 +42,10 @@ def reset_uid():
 
 def opt_in():
     """Opt-in to popylar tracking"""
-    if not _get_uid():
-        reset_uid()
+    parser = get_or_create_config()
+    parser['user']['track'] = "True"
+    with open(popylar_path, 'w') as fhandle:
+        parser.write(fhandle)
 
 
 def _get_uid():
